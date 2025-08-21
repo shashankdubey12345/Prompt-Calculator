@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Calculator</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+    <script>
+        function calculate() {
+            // 1. Get user input for the operator
+            const operator = prompt("Enter an operator (+, -, *, /):");
+
+            // 2. Get user input for the numbers
+            const num1String = prompt("Enter the first number:");
+            const num2String = prompt("Enter the second number:");
+
+            // 3. Convert the string inputs to floating-point numbers
+            const num1 = parseFloat(num1String);
+            const num2 = parseFloat(num2String);
+
+            // 4. Check if the inputs are valid numbers
+            if (isNaN(num1) || isNaN(num2)) {
+                alert("Error: Please enter valid numbers.");
+                return; // Stop the function
+            }
+
+            let result;
+
+            // 5. Perform the calculation using a switch statement
+            switch (operator) {
+                case '+':
+                    result = num1 + num2;
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    break;
+                case '/':
+                    // Handle division by zero
+                    if (num2 === 0) {
+                        alert("Error: Division by zero is not allowed.");
+                        return; // Stop the function
+                    }
+                    result = num1 / num2;
+                    break;
+                default:
+                    // Handle invalid operator
+                    alert("Error: Invalid operator entered.");
+                    return; // Stop the function
+            }
+
+            // 6. Display the final result
+            alert(`Result: ${num1} ${operator} ${num2} = ${result}`);
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Basic Prompt Calculator</h1>
+    <p>Click the button below to start.</p>
+    <button onclick="calculate()">Start Calculation</button>
+
+</body>
+</html>
